@@ -12,12 +12,12 @@ jobs:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
       KERNEL_VER: Stargate-v1.3Rc7
-      KERNEL_BRANCH: minibpf
-      KERNEL_URL: https://github.com/aoi-iitsme/stargate_kernel_sony_tama
+      KERNEL_BRANCH: stargate
+      KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
       CLANG_BRANCH: master
-      KSU_URL: https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh
+      KSU_URL: https://raw.githubusercontent.com/manipvlator/KernelSU/main/kernel/setup.sh
       KSU_BRANCH: master
 
     steps:
