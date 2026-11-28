@@ -11,8 +11,8 @@ jobs:
       CODENAME: akari_kddi
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
-      KERNEL_VER: Stargate-v1.3Rc7
-      KERNEL_BRANCH: stargate
+      KERNEL_VER: Stargate-v1.3
+      KERNEL_BRANCH: stargate-slmk
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
@@ -62,7 +62,7 @@ jobs:
       run: |
         cd $KERNEL_DIR
         curl -LSs "$KSU_URL" | bash -s $KSU_BRANCH
-        #sed -i 's/-DKSU_VERSION=[0-9]\+/-DKSU_VERSION=32712/g' KernelSU/kernel/Makefile
+        sed -i 's/-DKSU_VERSION=[0-9]\+/-DKSU_VERSION=32738/g' KernelSU/kernel/Makefile
     
     - name: Generate defconfig
       run: |
