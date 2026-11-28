@@ -1,22 +1,24 @@
-name: AURORA KDDI NON-KSU
+name: AKARI KDDI XXKSU
 
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
 
     env:
-      CODENAME: aurora_kddi
+      CODENAME: akari_kddi
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
-      KERNEL_VER: Stardust-v2.0rc2
-      KERNEL_BRANCH: bpf-stock
-      KERNEL_REPO: https://github.com/Sorayukii/stardust_kernel_sony_sdm845
-      ANYKERNEL_REPO: https://github.com/Sorayukii/AnyKernel3
-      CLANG_URL: https://gitlab.com/Sorayukii/aosp-clang.git
-      CLANG_BRANCH: 17
+      KERNEL_VER: Stargate-v1.3
+      KERNEL_BRANCH: stargate-slmk
+      KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
+      ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
+      CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
+      CLANG_BRANCH: master
+      KSU_URL: https://raw.githubusercontent.com/manipvlator/KernelSU/main/kernel/setup.sh
+      KSU_BRANCH: master
 
     steps:
     - name: Checkout workflow repo
@@ -32,26 +34,28 @@ jobs:
           libarchive-tools gcc-aarch64-linux-gnu libssl-dev libffi-dev \
           libncurses5-dev zlib1g zlib1g-dev libreadline-dev libbz2-dev \
           libsqlite3-dev make gcc pigz python3 cpio lld
-        git config --global user.name "Sorayukii"
-        git config --global user.email "sorayukii69@gmail.com"
+
+    - name: Setup github account
+      run: |
+        git config --global user.name "aoi-itsme"
+        git config --global user.name "aoitsme01@gmail.com"
 
     - name: Clone kernel source
       run: |
-        git clone "$KERNEL_REPO" -b "$KERNEL_BRANCH" kernel
+        git clone --depth=1 "$KERNEL_URL" -b "$KERNEL_BRANCH" kernel
         cd kernel
-        git reset --hard 14ec4c921f995bf0a7efdf213cc5798976b01cc6
         echo "KERNEL_DIR=$(pwd)" >> $GITHUB_ENV
 
     - name: Clone AnyKernel3
       run: |
         cd $KERNEL_DIR
-        git clone --depth=1 -b "$CODENAME" "$ANYKERNEL_REPO" AnyKernel3
+        git clone --depth=1 -b master "$ANYKERNEL_URL" AnyKernel3
         echo "ANYKERNEL_DIR=$KERNEL_DIR/AnyKernel3" >> $GITHUB_ENV
 
     - name: Clone clang
       run: |
         cd $KERNEL_DIR
-        git clone --depth=1 "$CLANG_URL" -b "$CLANG_BRANCH" clang
+        git clone --depth=1 "$CLANG_URL" clang
         echo "CLANG_DIR=$KERNEL_DIR/clang" >> $GITHUB_ENV
 
     - name: Generate defconfig
@@ -60,6 +64,7 @@ jobs:
         CONFIG_NAME="tama_${CODENAME}_defconfig"
         DEFCONFIG_PATH="arch/arm64/configs/$CONFIG_NAME"
         sed -i "s/CONFIG_LOCALVERSION=\"-perf\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
+        #sed -i "s/^CONFIG_AUDIT=.*/CONFIG_AUDIT=n/" "$DEFCONFIG_PATH"
         make O=out ARCH=arm64 "$CONFIG_NAME"
         mv out/.config "$DEFCONFIG_PATH"
 
@@ -104,7 +109,7 @@ jobs:
         KERNEL_IMAGE=$KERNEL_IMAGE_DIR/Image.gz-dtb
         CONFIG_NAME="tama_${CODENAME}_defconfig"
         KERNEL_COMMIT_ID=$(git rev-parse --short=7 HEAD)
-        ZIP_NAME="${KERNEL_VER}_${CODENAME}-NON_KSU-$(date +%Y%m%d)-${KERNEL_COMMIT_ID}.zip"
+        ZIP_NAME="${KERNEL_VER}_${CODENAME}-$(date +%Y%m%d)-${KERNEL_COMMIT_ID}.zip"
         echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
         echo "LOG_FILE=$LOG_FILE" >> $GITHUB_ENV
 
@@ -118,8 +123,8 @@ jobs:
 
         make O="$OUT_DIR" ARCH=arm64 "$CONFIG_NAME"
         make -j$(nproc --all) O="$OUT_DIR" ARCH=arm64 \
-          CC=clang LD=ld.lld AR=llvm-ar AS=llvm-as NM=llvm-nm \
-          OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip \
+          CC=clang LD=ld.lld AR=llvm-ar AS=llvm-as \
+          NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip \
           CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- \
           2>&1 | tee -a "$LOG_FILE"
 
