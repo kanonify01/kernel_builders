@@ -24,12 +24,12 @@ jobs:
     env:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
-      KERNEL_VER: Stardust-v3.2
-      KERNEL_URL: https://github.com/aoi-itsme/android_kernel_sony_sdm845
+      KERNEL_VER: Stardust-v3.3
+      KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_sdm845
       KERNEL_BRANCH: stardust
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
       CLANG_BRANCH: master
-      KSU_URL: https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh
+      KSU_URL: https://raw.githubusercontent.com/manipvlator/KernelSU/main/kernel/setup.sh
       KSU_BRANCH: master
       ANYKERNEL_URL: https://github.com/Sorayukii/AnyKernel3
 
