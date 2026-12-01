@@ -62,7 +62,7 @@ jobs:
       run: |
         cd $KERNEL_DIR
         curl -LSs "$KSU_URL" | bash -s $KSU_BRANCH
-        sed -i 's/-DKSU_VERSION=[0-9]\+/-DKSU_VERSION=32744/g' KernelSU/kernel/Makefile
+        sed -i 's/-DKSU_VERSION=[0-9]\+/-DKSU_VERSION=32747/g' KernelSU/kernel/Makefile
 
     - name: Set up NoMount
       run: |
@@ -85,7 +85,7 @@ jobs:
         echo "CONFIG_KSU_NOPRINTK=y" >> "${DEFCONFIG_PATH}"
         #echo "CONFIG_KSU_SUSFS=y" >> "${DEFCONFIG_PATH}"
         echo "CONFIG_NOMOUNT=y" >> "${DEFCONFIG_PATH}"
-        #sed -i "s/CONFIG_LOCALVERSION=\"-perf\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
+        sed -i "s/CONFIG_LOCALVERSION=\"-perf\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
         #sed -i "s/^CONFIG_AUDIT=.*/CONFIG_AUDIT=n/" "$DEFCONFIG_PATH"
         make O=out ARCH=arm64 "$CONFIG_NAME"
         mv out/.config "$DEFCONFIG_PATH"
