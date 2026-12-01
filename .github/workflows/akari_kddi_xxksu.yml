@@ -12,7 +12,7 @@ jobs:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
       KERNEL_VER: Starforged
-      KERNEL_BRANCH: non-bpf
+      KERNEL_BRANCH: tes
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
@@ -83,7 +83,7 @@ jobs:
         echo "CONFIG_KSU_LSM_SECURITY_HOOKS=y" >> "${DEFCONFIG_PATH}"
         echo "CONFIG_KSU_HOSTSREDIRECT=y" >> "${DEFCONFIG_PATH}"
         echo "CONFIG_KSU_NOPRINTK=y" >> "${DEFCONFIG_PATH}"
-        #echo "CONFIG_KSU_SUSFS=y" >> "${DEFCONFIG_PATH}"
+        echo "CONFIG_KSU_SUSFS=y" >> "${DEFCONFIG_PATH}"
         echo "CONFIG_NOMOUNT=y" >> "${DEFCONFIG_PATH}"
         sed -i "s/CONFIG_LOCALVERSION=\"-perf\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
         #sed -i "s/^CONFIG_AUDIT=.*/CONFIG_AUDIT=n/" "$DEFCONFIG_PATH"
