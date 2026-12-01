@@ -67,7 +67,7 @@ jobs:
     - name: Set up NoMount
       run: |
         cd $KERNEL_DIR
-        curl https://raw.githubusercontent.com/kanonify01/nomount/refs/heads/master/kernel/setup.sh | bash -
+        curl https://raw.githubusercontent.com/aoitsme/nomount/refs/heads/master/kernel/setup.sh | bash -dev
     
     - name: Generate defconfig
       run: |
