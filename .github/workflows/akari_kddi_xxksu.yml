@@ -11,8 +11,8 @@ jobs:
       CODENAME: akari_kddi
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
-      KERNEL_VER: Starforged
-      KERNEL_BRANCH: non-bpf
+      KERNEL_VER: Stargate
+      KERNEL_BRANCH: stargate
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
@@ -37,7 +37,7 @@ jobs:
 
     - name: Setup github account
       run: |
-        git config --global user.name "aoi-itsme"
+        git config --global user.name "aoitsme"
         git config --global user.name "aoitsme01@gmail.com"
 
     - name: Clone kernel source
@@ -137,7 +137,7 @@ jobs:
 
         send_telegram_message "🔨 Starting kernel compilation for $CODENAME on branch $KERNEL_BRANCH"
 
-        export KBUILD_BUILD_USER=ivy
+        export KBUILD_BUILD_USER=aoitsme
         export KBUILD_BUILD_HOST="$KERNEL_COMMIT_ID"
         export PATH="$CLANG_DIR/bin:$PATH"
 
