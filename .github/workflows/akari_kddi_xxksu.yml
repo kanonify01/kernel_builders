@@ -12,7 +12,7 @@ jobs:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
       KERNEL_VER: Stargate
-      KERNEL_BRANCH: stargate
+      KERNEL_BRANCH: stargate-slmk
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
@@ -62,7 +62,7 @@ jobs:
       run: |
         cd $KERNEL_DIR
         curl -LSs "$KSU_URL" | bash -s $KSU_BRANCH
-        sed -i 's/KSU_VERSION := [0-9]\+/KSU_VERSION := 32745/g' KernelSU/kernel/Makefile
+        sed -i 's/KSU_VERSION := [0-9]\+/KSU_VERSION := 32748/g' KernelSU/kernel/Makefile
 
     - name: Set up NoMount
       run: |
