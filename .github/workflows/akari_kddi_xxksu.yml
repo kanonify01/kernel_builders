@@ -17,7 +17,6 @@ jobs:
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
       CLANG_BRANCH: master
-      KPM_URL: https://git.zako.shirkneko.top:20004/shirkneko/SukiSU_KernelPatch_patch/releases/latest/download/patch_linux
       KSU_URL: https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh
       KSU_BRANCH: builtin
 
@@ -86,7 +85,7 @@ jobs:
         echo "CONFIG_KSU_NOPRINTK=y" >> "${DEFCONFIG_PATH}"
         #echo "CONFIG_KSU_SUSFS=y" >> "${DEFCONFIG_PATH}"
         echo "CONFIG_NOMOUNT=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KPM=y" >> "${DEFCONFIG_PATH}"
+        echo "CONFIG_KPM=n" >> "${DEFCONFIG_PATH}"
         sed -i "s/CONFIG_LOCALVERSION=\"-perf\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
         #sed -i "s/^CONFIG_AUDIT=.*/CONFIG_AUDIT=n/" "$DEFCONFIG_PATH"
         make O=out ARCH=arm64 "$CONFIG_NAME"
@@ -158,17 +157,6 @@ jobs:
           send_telegram_message "❌ Compilation failed!"
           send_telegram_file "$LOG_FILE"
           exit 1
-        fi
-
-        if grep -q "^CONFIG_KPM=y" "$OUT_DIR/.config"; then
-            cd "$KERNEL_IMAGE_DIR"
-            curl -L -o patch_linux "$KPM_URL"
-            chmod +x patch_linux
-            ./patch_linux
-            mv -f oImage Image
-            gzip -c Image > Image.gz
-            cat Image.gz dts/*/*.dtb > Image.gz-dtb
-            cd "$KERNEL_DIR"
         fi
         
         cp "$KERNEL_IMAGE" "$ANYKERNEL_DIR/Image.gz-dtb"
