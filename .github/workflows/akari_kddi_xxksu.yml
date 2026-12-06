@@ -17,8 +17,8 @@ jobs:
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
       CLANG_BRANCH: master
-      KSU_URL: https://raw.githubusercontent.com/manipvlator/KernelSU/main/kernel/setup.sh
-      KSU_BRANCH: main
+      KSU_URL: https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh
+      KSU_BRANCH: builtin
 
     steps:
     - name: Checkout workflow repo
@@ -62,7 +62,7 @@ jobs:
       run: |
         cd $KERNEL_DIR
         curl -LSs "$KSU_URL" | bash -s $KSU_BRANCH
-        sed -i 's/KSU_VERSION := [0-9]\+/KSU_VERSION := 32748/g' KernelSU/kernel/Makefile
+        #sed -i 's/KSU_VERSION := [0-9]\+/KSU_VERSION := 32748/g' KernelSU/kernel/Makefile
 
     - name: Set up NoMount
       run: |
