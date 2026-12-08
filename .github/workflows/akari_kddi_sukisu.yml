@@ -17,8 +17,8 @@ jobs:
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
       CLANG_BRANCH: master
-      KSU_URL: https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh
-      KSU_BRANCH: builtin
+      KSU_URL: https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh
+      KSU_BRANCH: main
 
     steps:
     - name: Checkout workflow repo
@@ -74,18 +74,6 @@ jobs:
         cd $KERNEL_DIR
         CONFIG_NAME="tama_${CODENAME}_defconfig"
         DEFCONFIG_PATH="arch/arm64/configs/$CONFIG_NAME"
-        #echo "CONFIG_KPROBES=y" >> "${DEFCONFIG_PATH}"
-        #echo "CONFIG_KRETPROBES=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KSU=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KSU_EXTRAS=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KSU_TAMPER_SYSCALL_TABLE=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KSU_HACK_ARM64_BRANCH_LINK=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KSU_LSM_SECURITY_HOOKS=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KSU_HOSTSREDIRECT=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KSU_NOPRINTK=y" >> "${DEFCONFIG_PATH}"
-        #echo "CONFIG_KSU_SUSFS=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_NOMOUNT=y" >> "${DEFCONFIG_PATH}"
-        echo "CONFIG_KPM=n" >> "${DEFCONFIG_PATH}"
         sed -i "s/CONFIG_LOCALVERSION=\"-perf\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
         #sed -i "s/^CONFIG_AUDIT=.*/CONFIG_AUDIT=n/" "$DEFCONFIG_PATH"
         make O=out ARCH=arm64 "$CONFIG_NAME"
