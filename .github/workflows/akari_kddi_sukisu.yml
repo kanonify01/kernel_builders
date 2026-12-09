@@ -12,7 +12,7 @@ jobs:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
       KERNEL_VER: Snowdrop
-      KERNEL_BRANCH: pelt
+      KERNEL_BRANCH: mglru-4.9
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
       ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
@@ -33,7 +33,7 @@ jobs:
           gcc-arm-linux-gnueabi software-properties-common build-essential \
           libarchive-tools gcc-aarch64-linux-gnu libssl-dev libffi-dev \
           libncurses5-dev zlib1g zlib1g-dev libreadline-dev libbz2-dev \
-          libsqlite3-dev make gcc pigz python3 cpio lld
+          libsqlite3-de\v make gcc pigz python3 cpio lld
 
     - name: Setup github account
       run: |
