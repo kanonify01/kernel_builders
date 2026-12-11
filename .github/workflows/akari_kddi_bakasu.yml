@@ -44,6 +44,8 @@ jobs:
       run: |
         git clone --depth=1 "$KERNEL_URL" -b "$KERNEL_BRANCH" kernel
         cd kernel
+        wget https://raw.githubusercontent.com/kanonify01/kernel_builders/refs/heads/main/0001-bakasu-manual-hooks.patch
+        patch -p1 <0001-bakasu-manual-hooks.patch
         echo "KERNEL_DIR=$(pwd)" >> $GITHUB_ENV
 
     - name: Clone AnyKernel3
