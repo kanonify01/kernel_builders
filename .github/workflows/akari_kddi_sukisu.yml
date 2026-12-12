@@ -86,7 +86,7 @@ jobs:
         #echo "CONFIG_KSU_SUSFS=y" >> "${DEFCONFIG_PATH}"
         echo "CONFIG_NOMOUNT=y" >> "${DEFCONFIG_PATH}"
         echo "CONFIG_KPM=n" >> "${DEFCONFIG_PATH}"
-        sed -i "s/CONFIG_LOCALVERSION=\"-perf\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
+        sed -i "s/CONFIG_LOCALVERSION=\"-Stargate\"/CONFIG_LOCALVERSION=\"-$KERNEL_VER\"/" "$DEFCONFIG_PATH"
         #sed -i "s/^CONFIG_AUDIT=.*/CONFIG_AUDIT=n/" "$DEFCONFIG_PATH"
         make O=out ARCH=arm64 "$CONFIG_NAME"
         mv out/.config "$DEFCONFIG_PATH"
